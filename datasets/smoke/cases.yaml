@@ -1,0 +1,39 @@
+# Tiny golden set — runnable offline with `--agent stub`.
+# Real LLM runs: `uv run harness eval datasets/smoke --agent agent_trial`
+
+- id: calc-17-times-4
+  input: "What is 17 * 4?"
+  expected: "68"
+  grader: contains
+  budget:
+    timeout_seconds: 30
+    max_model_calls: 5
+  tags: [math, smoke]
+
+- id: capital-france
+  input: "What is the capital of France?"
+  expected: "Paris"
+  grader: exact
+  budget:
+    timeout_seconds: 30
+    max_model_calls: 3
+  tags: [factual, smoke]
+
+- id: triage-json
+  input: 'Return JSON with severity for a disk-full incident.'
+  grader: schema
+  schema:
+    type: object
+    required: [severity, summary, owner_team]
+    properties:
+      severity:
+        type: string
+        enum: [low, medium, high]
+      summary:
+        type: string
+      owner_team:
+        type: string
+  budget:
+    timeout_seconds: 30
+    max_model_calls: 5
+  tags: [structured, smoke]

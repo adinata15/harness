@@ -1,0 +1,7 @@
+{
+  "dataset": "datasets/smoke",
+  "agent": "stub",
+  "min_pass_rate": 1.0,
+  "min_passed": 3,
+  "notes": "Stub agent must pass the full smoke set offline in CI."
+}
